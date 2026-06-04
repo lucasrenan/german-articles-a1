@@ -107,6 +107,19 @@ tr[data-genus] th::before {
 tbody tr:nth-child(even) td,
 tbody tr:nth-child(even) th { background: #fafafb; }
 
+.note {
+  margin-top: 1.5rem;
+  padding: 0.9rem 1.1rem;
+  background: #fafafb;
+  border-left: 3px solid var(--line);
+  border-radius: 0 8px 8px 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.note strong { color: var(--ink); }
+
 /* ---------- index / cards ---------- */
 
 .cards {
