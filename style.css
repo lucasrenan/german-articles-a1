@@ -1,0 +1,177 @@
+:root {
+  --ink: #1a1a2e;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --mask: #2563eb;
+  --fem: #db2777;
+  --neut: #16a34a;
+  --plur: #d97706;
+  --head-bg: #1a1a2e;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: #f4f4f7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.sheet {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  padding: 2.5rem;
+  max-width: 720px;
+  width: 100%;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.75rem;
+}
+
+/* ---------- table ---------- */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 1.05rem;
+}
+
+thead th {
+  background: var(--head-bg);
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+  padding: 0.85rem 1rem;
+  letter-spacing: 0.01em;
+}
+
+thead th:first-child { background: transparent; }
+thead th:nth-child(2) { border-top-left-radius: 10px; }
+thead th:last-child  { border-top-right-radius: 10px; }
+
+tbody th {
+  text-align: left;
+  font-weight: 600;
+  padding: 0.85rem 1rem;
+  white-space: nowrap;
+}
+
+tbody td {
+  text-align: center;
+  padding: 0.85rem 1rem;
+  font-weight: 600;
+  font-size: 1.15rem;
+  border-bottom: 1px solid var(--line);
+}
+
+tbody tr:last-child td,
+tbody tr:last-child th { border-bottom: none; }
+
+/* genus color coding */
+tr[data-genus="m"] th, tr[data-genus="m"] td { color: var(--mask); }
+tr[data-genus="f"] th, tr[data-genus="f"] td { color: var(--fem); }
+tr[data-genus="n"] th, tr[data-genus="n"] td { color: var(--neut); }
+tr[data-genus="p"] th, tr[data-genus="p"] td { color: var(--plur); }
+
+tbody th[data-genus]::before,
+tr[data-genus] th::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 0.55rem;
+  vertical-align: middle;
+  background: currentColor;
+}
+
+tbody tr:nth-child(even) td,
+tbody tr:nth-child(even) th { background: #fafafb; }
+
+/* ---------- index / cards ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover {
+  border-color: #c7c9d1;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+
+.card .card-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 0.2rem;
+}
+
+.card .card-sub {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.card.todo {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.card.todo .card-sub::after {
+  content: " · coming soon";
+}
+
+/* ---------- print ---------- */
+
+@media print {
+  body {
+    background: #fff;
+    padding: 0;
+    display: block;
+  }
+  .sheet {
+    box-shadow: none;
+    border-radius: 0;
+    max-width: none;
+    padding: 1.5rem 0;
+  }
+  thead th,
+  tbody tr:nth-child(even) td,
+  tbody tr:nth-child(even) th,
+  tr[data-genus] th::before {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cards { display: none; }
+}
