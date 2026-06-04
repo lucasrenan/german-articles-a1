@@ -117,6 +117,41 @@ tbody tr:nth-child(even) th { background: #fafafb; }
 tbody tr.divide td,
 tbody tr.divide th { border-bottom: 2px solid #d1d5db; }
 
+.section-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 2rem 0 0.9rem;
+}
+
+.stems {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.5rem;
+}
+
+.stems li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.stems .from {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.stems .to {
+  font-weight: 700;
+}
+
 .note {
   margin-top: 1.5rem;
   padding: 0.9rem 1.1rem;
